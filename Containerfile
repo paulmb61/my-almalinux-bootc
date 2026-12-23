@@ -22,8 +22,9 @@ RUN dnf install -y --allowerasing \
     dnf clean all && \
     rm -rf /var/cache/dnf/*
 
-# Step 4: Copia configurazioni di sistema e chiave Cosign, disabilita solo auto-update bootc
+# Step 4: Copia configurazioni, chiave Cosign e servizio Flatpak, disabilita auto-update bootc
 COPY rootfs/ /
-RUN systemctl disable bootc-fetch-apply-updates.timer && \
+RUN chmod +x /usr/libexec/install-flatpaks.sh && \
+    systemctl enable install-flatpaks.service && \
+    systemctl disable bootc-fetch-apply-updates.timer && \
     bootc container lint
-
