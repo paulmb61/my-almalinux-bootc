@@ -1,0 +1,3 @@
+docker:
+  ghcr.io/paulmb61/my-almalinux-bootc:
+    use-sigstore-attachments: true
