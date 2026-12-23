@@ -11,16 +11,12 @@ RUN PROTO="https://" && \
       "${PROTO}mirrors.rpmfusion.org/free/el/rpmfusion-free-release-10.noarch.rpm" \
       "${PROTO}mirrors.rpmfusion.org/nonfree/el/rpmfusion-nonfree-release-10.noarch.rpm"
 
-# Step 3: Rimuove gnome-software e installa distrobox + codec proprietari
-RUN dnf remove -y gnome-software && \
-    dnf install -y --allowerasing \
-      distrobox \
-      ffmpeg \
-      gstreamer1-plugins-bad-freeworld \
-      gstreamer1-plugins-ugly \
-      gstreamer1-libav \
-      lame \
-      libva-utils && \
+# Step 3A: Rimuove gnome-software senza rimuovere dipendenze condivise
+RUN dnf remove -y --noautoremove gnome-software || true
+
+# Step 3B: Installa distrobox e codec proprietari EL 10
+RUN dnf install -y --allowerasing distrobox ffmpeg lame libva-utils
+RUN dnf install -y --allowerasing gstreamer1-plugins-bad-freeworld gstreamer1-plugins-ugly gstreamer1-libav && \
     dnf clean all && \
     rm -rf /var/cache/dnf/*
 
