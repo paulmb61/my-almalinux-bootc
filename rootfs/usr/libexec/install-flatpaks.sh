@@ -8,6 +8,7 @@ flatpak remote-add --if-not-exists --system flathub "$FLATHUB_REPO"
 
 FLATPAKS=(
   com.ranfdev.DistroShelf
+  com.github.tchx84.Flatseal
 )
 
 for app in "${FLATPAKS[@]}"; do
