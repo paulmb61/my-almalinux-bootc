@@ -15,7 +15,7 @@ RUN PROTO="https://" && \
 RUN dnf remove -y --noautoremove gnome-software || true
 
 # Step 3B: Installa distrobox e codec proprietari EL 10
-RUN dnf install -y --allowerasing distrobox ffmpeg lame libva-utils
+RUN dnf install -y --allowerasing distrobox ffmpeg lame
 RUN dnf install -y --allowerasing gstreamer1-plugins-bad-freeworld gstreamer1-plugins-ugly gstreamer1-libav && \
     dnf clean all && \
     rm -rf /var/cache/dnf/*
@@ -25,4 +25,3 @@ COPY rootfs/ /
 RUN chmod +x /usr/libexec/install-flatpaks.sh && \
     systemctl enable install-flatpaks.service && \
     bootc container lint
-
