@@ -8,7 +8,7 @@ RUN PROTO="https://" && \
     dnf install -y "$EPEL_URL" && \
     dnf install -y "$RPMF_FREE" "$RPMF_NONFREE" && \
     dnf remove -y gnome-software && \
-    dnf install -y --allowerasing --skip-unavailable \
+    dnf install -y --allowerasing \
       distrobox \
       ffmpeg \
       gstreamer1-plugins-bad-freeworld \
