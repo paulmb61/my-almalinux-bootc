@@ -22,7 +22,8 @@ RUN dnf install -y --allowerasing \
     dnf clean all && \
     rm -rf /var/cache/dnf/*
 
-# Step 4: Copia configurazioni di sistema e chiave Cosign
+# Step 4: Copia configurazioni di sistema e chiave Cosign, disabilita solo auto-update bootc
 COPY rootfs/ /
-RUN bootc container lint
+RUN systemctl disable bootc-fetch-apply-updates.timer && \
+    bootc container lint
 
