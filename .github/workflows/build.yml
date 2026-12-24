@@ -44,7 +44,7 @@ jobs:
           tags: ${{ env.REGISTRY }}/${{ env.IMAGE_LOWER }}:latest
 
       - name: Install Cosign
-        uses: sigstore/cosign-installer@v3.7.0
+        uses: sigstore/cosign-installer@v4.1.4
 
       - name: Sign container image with Cosign
         env:
