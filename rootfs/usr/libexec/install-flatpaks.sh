@@ -9,6 +9,15 @@ flatpak remote-add --if-not-exists --system flathub "$FLATHUB_REPO"
 FLATPAKS=(
   com.ranfdev.DistroShelf
   com.github.tchx84.Flatseal
+  org.gnome.seahorse.Application
+  org.gnome.Showtime
+  org.videolan.VLC
+  org.avidemux.Avidemux
+  org.gimp.GIMP
+  ca.desrt.dconf-editor
+  io.gitlab.adhami3310.Impression
+  com.mattjakeman.ExtensionManager
+  org.libreoffice.LibreOffice
 )
 
 for app in "${FLATPAKS[@]}"; do
