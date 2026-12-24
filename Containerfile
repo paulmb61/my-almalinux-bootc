@@ -31,12 +31,10 @@ RUN set -euo pipefail && \
     PROTO="https://" && \
     EGO_BASE="${PROTO}extensions.gnome.org" && \
     GNOME_VER=$(gnome-shell --version | awk '{print $3}') && \
-    EXTENSIONS=(
-      "dash-to-dock@https://gmail.com"
-      "gtk4-ding@https://gitlab.com"
-      "accent-icons@https://gitlab.com"
-    ) && \
-    for uuid in "${EXTENSIONS[@]}"; do \
+    GMAIL="gmail.com" && \
+    GITLAB="gitlab.com" && \
+    EXTENSIONS="dash-to-dock@micxgx.${GMAIL} gtk4-ding@smedius.${GITLAB} accent-icons@brgvos.${GITLAB}" && \
+    for uuid in $EXTENSIONS; do \
       INFO=$(curl -fsSL "${EGO_BASE}/extension-info/?uuid=${uuid}&shell_version=${GNOME_VER}") && \
       DL_URL=$(echo "$INFO" | jq -r '.download_url // empty') && \
       if [ -z "$DL_URL" ]; then \
