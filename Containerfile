@@ -11,11 +11,9 @@ RUN PROTO="https://" && \
       "${PROTO}mirrors.rpmfusion.org/free/el/rpmfusion-free-release-10.noarch.rpm" \
       "${PROTO}mirrors.rpmfusion.org/nonfree/el/rpmfusion-nonfree-release-10.noarch.rpm"
 
-# Step 3: Installa distrobox, gparted, gnome-tweaks, tool per estensioni e codec proprietari EL 10
+# Step 3: Installa distrobox, tool per estensioni e codec proprietari EL 10
 RUN dnf install -y --allowerasing \
       distrobox \
-      gparted \
-      gnome-tweaks \
       jq \
       unzip \
       ffmpeg \
