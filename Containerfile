@@ -1,4 +1,3 @@
-cat << 'EOF' > ~/github/my-almalinux-bootc/Containerfile
 FROM quay.io/almalinuxorg/atomic-desktop-gnome:latest
 
 # Step 1: Installa EPEL 10 e abilita CRB
@@ -63,5 +62,3 @@ RUN chmod +x /usr/libexec/install-flatpaks.sh && \
     systemctl enable install-flatpaks.service && \
     systemctl disable bootc-fetch-apply-updates.timer && \
     bootc container lint
-EOF
-
