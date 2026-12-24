@@ -51,5 +51,5 @@ jobs:
           COSIGN_PRIVATE_KEY: ${{ secrets.SIGNING_SECRET }}
           COSIGN_PASSWORD: ""
         run: |
-          cosign sign --yes --key env://COSIGN_PRIVATE_KEY \
+          cosign sign --yes --new-bundle-format=false --use-signing-config=false --key env://COSIGN_PRIVATE_KEY \
             "${{ env.REGISTRY }}/${{ env.IMAGE_LOWER }}@${{ steps.build.outputs.digest }}"
