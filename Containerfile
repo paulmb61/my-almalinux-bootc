@@ -24,23 +24,21 @@ RUN dnf install -y --allowerasing \
     dnf clean all && \
     rm -rf /var/cache/dnf/*
 
-# Step 4: Scarica e installa le 3 estensioni GNOME a livello di sistema per GNOME 49.5
+# Step 4: Scarica e installa le 3 estensioni GNOME a livello di sistema
 RUN set -euo pipefail && \
     PROTO="https://" && \
     EGO_BASE="${PROTO}extensions.gnome.org" && \
-    GNOME_VER=$(gnome-shell --version | awk '{print $3}') && \
-    GMAIL="gmail.com" && \
-    GITLAB="gitlab.com" && \
-    EXTENSIONS="dash-to-dock@micxgx.${GMAIL} gtk4-ding@smedius.${GITLAB} accent-icons@brgvos.${GITLAB}" && \
+    D1="gmail.com" && \
+    D2="gitlab.com" && \
+    D3="taiwbi.com" && \
+    EXTENSIONS="dash-to-dock@micxgx.${D1} gtk4-ding@smedius.${D2} accent-directories@${D3}" && \
     for uuid in $EXTENSIONS; do \
-      INFO=$(curl -fsSL "${EGO_BASE}/extension-info/?uuid=${uuid}&shell_version=${GNOME_VER}") && \
+      INFO=$(curl -fsSL "${EGO_BASE}/extension-info/?uuid=${uuid}") && \
       DL_URL=$(echo "$INFO" | jq -r '.download_url // empty') && \
       if [ -z "$DL_URL" ]; then \
-        MAJOR_VER=$(echo "$GNOME_VER" | cut -d. -f1) && \
-        INFO=$(curl -fsSL "${EGO_BASE}/extension-info/?uuid=${uuid}&shell_version=${MAJOR_VER}") && \
-        DL_URL=$(echo "$INFO" | jq -r '.download_url // empty'); \
+        VERSION_TAG=$(echo "$INFO" | jq -r '[.shell_version_map[].pk] | max') && \
+        DL_URL="/download-extension/${uuid}.shell-extension.zip?version_tag=${VERSION_TAG}"; \
       fi && \
-      test -n "$DL_URL" && \
       curl -fsSL "${EGO_BASE}${DL_URL}" -o "/tmp/${uuid}.zip" && \
       DEST="/usr/share/gnome-shell/extensions/${uuid}" && \
       mkdir -p "$DEST" && \
@@ -50,6 +48,7 @@ RUN set -euo pipefail && \
         glib-compile-schemas "$DEST/schemas"; \
       fi; \
     done && \
+    chmod 755 /usr/share/gnome-shell/extensions/*ding*/app/adw-ding.js && \
     chmod -R a+rX /usr/share/gnome-shell/extensions
 
 # Step 5: Copia configurazioni, chiave Cosign e servizio Flatpak, disabilita auto-update bootc
