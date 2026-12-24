@@ -24,21 +24,19 @@ RUN dnf install -y --allowerasing \
     dnf clean all && \
     rm -rf /var/cache/dnf/*
 
-# Step 4: Scarica e installa le 3 estensioni GNOME a livello di sistema
+# Step 4: Scarica la build esatta per GNOME 49 di ciascuna delle 3 estensioni
 RUN set -euo pipefail && \
     PROTO="https://" && \
     EGO_BASE="${PROTO}extensions.gnome.org" && \
+    MAJOR_VER=$(gnome-shell --version | awk '{print $3}' | cut -d. -f1) && \
     D1="gmail.com" && \
     D2="gitlab.com" && \
     D3="taiwbi.com" && \
     EXTENSIONS="dash-to-dock@micxgx.${D1} gtk4-ding@smedius.${D2} accent-directories@${D3}" && \
     for uuid in $EXTENSIONS; do \
       INFO=$(curl -fsSL "${EGO_BASE}/extension-info/?uuid=${uuid}") && \
-      DL_URL=$(echo "$INFO" | jq -r '.download_url // empty') && \
-      if [ -z "$DL_URL" ]; then \
-        VERSION_TAG=$(echo "$INFO" | jq -r '[.shell_version_map[].pk] | max') && \
-        DL_URL="/download-extension/${uuid}.shell-extension.zip?version_tag=${VERSION_TAG}"; \
-      fi && \
+      VERSION_TAG=$(echo "$INFO" | jq -r --arg v "$MAJOR_VER" '.shell_version_map[$v].pk // ([.shell_version_map[].pk] | max)') && \
+      DL_URL="/download-extension/${uuid}.shell-extension.zip?version_tag=${VERSION_TAG}" && \
       curl -fsSL "${EGO_BASE}${DL_URL}" -o "/tmp/${uuid}.zip" && \
       DEST="/usr/share/gnome-shell/extensions/${uuid}" && \
       mkdir -p "$DEST" && \
