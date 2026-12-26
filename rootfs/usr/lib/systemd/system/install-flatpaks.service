@@ -2,7 +2,6 @@
 Description=Installazione automatica Flatpak predefiniti al primo avvio
 Wants=network-online.target
 After=network-online.target system-flatpak-setup.service
-ConditionPathExists=!/var/lib/flatpaks-installed.stamp
 
 [Service]
 Type=oneshot
