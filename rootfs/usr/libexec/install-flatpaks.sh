@@ -22,7 +22,7 @@ FLATPAKS=(
 )
 
 for app in "${FLATPAKS[@]}"; do
-  flatpak install -y --noninteractive --system flathub "$app" || true
+  if ! flatpak info --system "$app" >/dev/null 2>&1; then
+    flatpak install -y --noninteractive --system flathub "$app" || true
+  fi
 done
-
-touch /var/lib/flatpaks-installed.stamp
