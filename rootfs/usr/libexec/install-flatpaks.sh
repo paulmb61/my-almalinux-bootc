@@ -18,6 +18,7 @@ FLATPAKS=(
   io.gitlab.adhami3310.Impression
   com.mattjakeman.ExtensionManager
   org.libreoffice.LibreOffice
+  io.github.ilya_zlobintsev.LACT
 )
 
 for app in "${FLATPAKS[@]}"; do
